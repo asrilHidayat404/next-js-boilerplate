@@ -1,0 +1,46 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Role {
+  id_role    Int      @id @default(autoincrement())
+  role_name  String   @unique
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now())
+  users      User[]
+}
+
+model User {
+  id_user    Int      @id @default(autoincrement())
+  email      String   @unique
+  avatar     String?
+  full_name  String
+  password   String
+  role_id    Int
+  role       Role     @relation(fields: [role_id], references: [id_role])
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now())
+
+  @@map("User")
+}
+
+model Post {
+  id_post    Int      @id @default(autoincrement())
+  title      String   @unique
+  content    String
+  image      String
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now())
+}
